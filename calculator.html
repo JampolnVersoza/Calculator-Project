@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #f7f7f7;
+    }
+
+    .calculator {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0px 5px 20px rgba(0,0,0,0.15);
+      width: 320px;
+    }
+
+    .display {
+      background-color: #e6e6e6;
+      padding: 20px;
+      border-radius: 15px;
+      font-size: 2rem;
+      text-align: right;
+      margin-bottom: 15px;
+      color: #000000;
+      overflow-x: auto;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    /* Number buttons */
+    button.number {
+      background-color: #f0f0f0;
+      color: #000;
+    }
+
+    /* Operator buttons */
+    button.operator {
+      background-color: #a6f1a6; /* light green */
+      color: #008000;
+    }
+
+    /* Clear button */
+    button.clear {
+      background-color: #f7a6a6; /* light red */
+      color: #d10000;
+    }
+
+    /* Equals button */
+    button.equal {
+      background-color: #4dd2ff; /* light blue */
+      color: #fff;
+      grid-column: span 1;
+    }
+
+    /* Extra small icon buttons */
+    button.icon {
+      background-color: #f0f0f0;
+      color: #008000;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="icon" onclick="appendValue('%')">%</button>
+      <button class="icon" onclick="backspace()">⌫</button>
+      <button class="operator" onclick="appendValue('/')">÷</button>
+
+      <button class="number" onclick="appendValue('7')">7</button>
+      <button class="number" onclick="appendValue('8')">8</button>
+      <button class="number" onclick="appendValue('9')">9</button>
+      <button class="operator" onclick="appendValue('*')">×</button>
+
+      <button class="number" onclick="appendValue('4')">4</button>
+      <button class="number" onclick="appendValue('5')">5</button>
+      <button class="number" onclick="appendValue('6')">6</button>
+      <button class="operator" onclick="appendValue('-')">−</button>
+
+      <button class="number" onclick="appendValue('1')">1</button>
+      <button class="number" onclick="appendValue('2')">2</button>
+      <button class="number" onclick="appendValue('3')">3</button>
+      <button class="operator" onclick="appendValue('+')">+</button>
+
+      <button class="icon" onclick="appendValue('+/-')">±</button>
+      <button class="number" onclick="appendValue('0')">0</button>
+      <button class="icon" onclick="appendValue('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    let currentInput = '';
+
+    function appendValue(value) {
+      if (value === '+/-') {
+        if(currentInput) {
+          if(currentInput.startsWith('-')) {
+            currentInput = currentInput.slice(1);
+          } else {
+            currentInput = '-' + currentInput;
+          }
+          display.innerText = currentInput;
+        }
+        return;
+      }
+      currentInput += value;
+      display.innerText = currentInput;
+    }
+
+    function clearDisplay() {
+      currentInput = '';
+      display.innerText = '0';
+    }
+
+    function backspace() {
+      currentInput = currentInput.slice(0, -1);
+      display.innerText = currentInput || '0';
+    }
+
+    function calculate() {
+      try {
+        currentInput = eval(currentInput.replace('×','*').replace('÷','/')).toString();
+        display.innerText = currentInput;
+      } catch {
+        display.innerText = 'Error';
+        currentInput = '';
+      }
+    }
+  </script>
+</body>
+</html>
